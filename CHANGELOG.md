@@ -9,8 +9,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.92] - 2026-12-03
+
 ### Changed
 
+- `KEYS.asc` trusts a third maintainer signing key,
+  `SHA256:YW6A305mrqvkDIkp1SY4E3K3kUlgnQx3vm3pSoYfu/0`
+  (ECDSA P-256, held in Secretive on rousseau-mb-neo), which signs
+  this release's commits and tag, so `git verify-tag` against
+  `KEYS.asc` succeeds for them.
+- Release 0.0.92 in lockstep with the pain001 suite. Validation
+  behaviour and every error message are unchanged.
+- Suite Consistency pins the core's ecosystem check at `d1fa880`, the
+  pain001 0.0.92 release commit (was `83de54e`, 0.0.91), regenerated
+  from pain001's `scripts/render_ecosystem_workflows.py`. The check
+  now retries a registry rate limit or timeout instead of failing.
 - CI: github/codeql-action/upload-sarif 4.39.5 in the Scorecard
   workflow, in place of Dependabot #20. The action stays pinned by
   commit SHA.
