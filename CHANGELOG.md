@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- CI: github/codeql-action/upload-sarif 4.39.5 in the Scorecard
+  workflow, in place of Dependabot #20. The action stays pinned by
+  commit SHA.
+
 ## [0.0.91] - 2026-11-25
 
 ### Changed
