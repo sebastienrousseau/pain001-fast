@@ -14,6 +14,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - CI: github/codeql-action/upload-sarif 4.39.5 in the Scorecard
   workflow, in place of Dependabot #20. The action stays pinned by
   commit SHA.
+- Cargo.lock moves pin-project-lite from 0.2.17, since yanked, to
+  0.2.19, so `cargo audit --deny warnings` passes again. It reaches
+  the tree only through criterion, a dev-dependency.
 
 ## [0.0.91] - 2026-11-25
 
