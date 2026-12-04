@@ -308,7 +308,7 @@ dependencies = [
 
 [[package]]
 name = "pain001-fast"
-version = "0.0.93"
+version = "0.0.94"
 dependencies = [
  "criterion",
  "pyo3",
