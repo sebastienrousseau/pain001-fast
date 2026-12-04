@@ -9,6 +9,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.93] - 2026-12-04
+
+### Changed
+
+- Release 0.0.93 in lockstep with the pain001 suite. Validation
+  behaviour and every error message are unchanged.
+- CITATION.cff and the authors field in Cargo.toml and pyproject.toml
+  name the maintainer's GitHub noreply address in place of the
+  personal one, as the core already does. KEYS.asc is unchanged, so
+  existing signed tags still verify.
+- Suite Consistency pins the core's ecosystem check at `8d2058a`, the
+  pain001 0.0.93 release commit (was `d1fa880`, 0.0.92), regenerated
+  from pain001's `scripts/render_ecosystem_workflows.py`.
+
 ## [0.0.92] - 2026-12-03
 
 ### Changed
