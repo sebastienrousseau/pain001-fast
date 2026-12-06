@@ -10,9 +10,9 @@ immediately prior 0.0.x receive security fixes; older versions do not.
 
 | Version | Status | Receives security fixes? |
 | :--- | :--- | :--- |
-| `0.0.94` (latest) | Current | ✅ Yes |
-| `0.0.93` | Prior | ✅ Yes |
-| `≤ 0.0.92` | Old | ❌ No, upgrade |
+| `0.0.95` (latest) | Current | ✅ Yes |
+| `0.0.94` | Prior | ✅ Yes |
+| `≤ 0.0.93` | Old | ❌ No, upgrade |
 
 ## Reporting a vulnerability
 

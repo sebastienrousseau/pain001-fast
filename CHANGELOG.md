@@ -9,6 +9,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.95] - 2026-12-06
+
+### Changed
+
+- Release 0.0.95 in lockstep with the pain001 suite. Validation
+  behaviour and every error message are unchanged; no dependency
+  version changes.
+- Suite Consistency pins the core's ecosystem check at `0926936`, the
+  pain001 0.0.95 release commit (was `ab0d84c`, 0.0.94), regenerated
+  from pain001's `scripts/render_ecosystem_workflows.py`.
+
 ## [0.0.94] - 2026-12-05
 
 ### Changed
