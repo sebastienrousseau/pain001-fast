@@ -1,6 +1,6 @@
 [package]
 name = "pain001-fast"
-version = "0.0.95"
+version = "0.0.96"
 edition = "2021"
 rust-version = "1.89"
 authors = ["Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"]
@@ -30,6 +30,10 @@ fuzzing = []
 
 [dev-dependencies]
 criterion = "0.8"
+# Not used directly: criterion pulls it in. The floor keeps every
+# release affected by RUSTSEC-2026-0649 and RUSTSEC-2026-0650 from
+# resolving.
+serde_json = ">=1.0.157"
 
 [profile.release]
 opt-level = 3
