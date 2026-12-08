@@ -30,6 +30,10 @@ fuzzing = []
 
 [dev-dependencies]
 criterion = "0.8"
+# Not used directly: criterion pulls it in. The floor keeps every
+# release affected by RUSTSEC-2026-0649 and RUSTSEC-2026-0650 from
+# resolving.
+serde_json = ">=1.0.157"
 
 [profile.release]
 opt-level = 3

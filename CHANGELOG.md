@@ -14,13 +14,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Release 0.0.96 in lockstep with the pain001 suite. Validation
-  behaviour and every error message are unchanged; no dependency
-  version changes.
+  behaviour and every error message are unchanged; no runtime
+  dependency changes.
 - Suite Consistency pins the core's ecosystem check at `54a865e`, the
   pain001 0.0.96 release commit (was `0926936`, 0.0.95), identical to
   the output of pain001's `scripts/render_ecosystem_workflows.py`.
 - The docs-lint workflow takes actions/setup-node 7.2.0 (Dependabot
   #26).
+
+### Security
+
+- serde_json 1.0.151 to 1.0.157 in Cargo.lock, fixing
+  RUSTSEC-2026-0649 and RUSTSEC-2026-0650. It reaches the crate only
+  through criterion, a dev-dependency, so the built extension never
+  contained it; `Cargo.toml` now requires `serde_json >= 1.0.157` so
+  no affected release can resolve.
 
 ## [0.0.95] - 2026-12-06
 
