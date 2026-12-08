@@ -9,6 +9,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.96] - 2026-12-08
+
+### Changed
+
+- Release 0.0.96 in lockstep with the pain001 suite. Validation
+  behaviour and every error message are unchanged; no dependency
+  version changes.
+- Suite Consistency pins the core's ecosystem check at `54a865e`, the
+  pain001 0.0.96 release commit (was `0926936`, 0.0.95), identical to
+  the output of pain001's `scripts/render_ecosystem_workflows.py`.
+- The docs-lint workflow takes actions/setup-node 7.2.0 (Dependabot
+  #26).
+
 ## [0.0.95] - 2026-12-06
 
 ### Changed
