@@ -13,26 +13,40 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def main() -> None:
     """Refuse a tag or package whose version differs from Cargo's source."""
-    cargo = tomllib.loads((ROOT / "Cargo.toml").read_text())["package"]
+    cargo = tomllib.loads((ROOT / "Cargo.toml").read_text(encoding="utf-8"))[
+        "package"
+    ]
     version = cargo["version"]
-    project = tomllib.loads((ROOT / "pyproject.toml").read_text())
+    project = tomllib.loads(
+        (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    )
     assert project["project"]["version"] == version
     for name in ("Cargo.lock", "fuzz/Cargo.lock", "uv.lock"):
-        packages = tomllib.loads((ROOT / name).read_text())["package"]
+        packages = tomllib.loads((ROOT / name).read_text(encoding="utf-8"))[
+            "package"
+        ]
         own = next(p for p in packages if p["name"] == "pain001-fast")
         assert own["version"] == version, name
-    module = (ROOT / "python/pain001_fast/__init__.py").read_text()
+    module = (ROOT / "python/pain001_fast/__init__.py").read_text(
+        encoding="utf-8"
+    )
     assert re.search(
         rf'^__version__ = "{re.escape(version)}"$', module, re.MULTILINE
     )
-    citation = (ROOT / "CITATION.cff").read_text()
+    citation = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
     assert re.search(
         rf'^version:\s*"{re.escape(version)}"$', citation, re.MULTILINE
     )
-    assert f"| `{version}` (latest) |" in (ROOT / "SECURITY.md").read_text()
-    assert f"| `{version}` (latest) |" in (ROOT / "SUPPORT.md").read_text()
-    assert f"## [{version}] - " in (ROOT / "CHANGELOG.md").read_text()
-    readme = (ROOT / "README.md").read_text()
+    assert f"| `{version}` (latest) |" in (ROOT / "SECURITY.md").read_text(
+        encoding="utf-8"
+    )
+    assert f"| `{version}` (latest) |" in (ROOT / "SUPPORT.md").read_text(
+        encoding="utf-8"
+    )
+    assert f"## [{version}] - " in (ROOT / "CHANGELOG.md").read_text(
+        encoding="utf-8"
+    )
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
     assert f"Version {version}, in lockstep" in readme
     # The install snippet and the release link name the current tag.
     assert f"pain001-fast.git@v{version}" in readme
