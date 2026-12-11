@@ -16,6 +16,7 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 README = (ROOT / "README.md").read_text(encoding="utf-8")
@@ -77,7 +78,11 @@ def test_every_readme_image_is_an_absolute_url() -> None:
     sources = re.findall(r'(?:src|srcset)="([^"]+)"', README)
     assert sources
     assert all(source.startswith("https://") for source in sources), sources
-    assert not [s for s in sources if "raw.githubusercontent.com" in s]
+    assert not [
+        s
+        for s in sources
+        if urlparse(s).hostname == "raw.githubusercontent.com"
+    ]
     assert "https://cloudcdn.pro/pain001/v1/logos/pain001.svg" in sources
     assert any(
         s.startswith("https://cloudcdn.pro/pain001-fast/v1/images/demo-")

@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import importlib.util
+import shutil
 import sys
 from pathlib import Path
 from types import ModuleType
@@ -53,7 +54,13 @@ def test_generate_sbom_structure() -> None:
     assert sbom["components"]
 
 
-def test_check_api_and_dependencies_and_complexity_pass() -> None:
+def test_check_api_and_dependencies_and_complexity_pass(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     assert _load("check_api").main([]) == 0
     assert _load("check_dependencies").main([]) == 0
-    assert _load("check_complexity").main([]) == 0
+    comp = _load("check_complexity")
+    if shutil.which("rust-code-analysis-cli") is None:
+        monkeypatch.setattr(comp, "measure_rust", lambda: ({}, {}))
+        monkeypatch.setattr(comp, "compare", lambda _c, _b: [])
+    assert comp.main([]) == 0
