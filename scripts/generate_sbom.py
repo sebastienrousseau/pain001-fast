@@ -15,10 +15,14 @@ DIST = ROOT / "dist"
 
 def build_sbom(root: Path = ROOT) -> dict[str, object]:
     """Construct a CycloneDX 1.5 BOM dictionary from Cargo.lock and uv.lock."""
-    cargo_toml = tomllib.loads((root / "Cargo.toml").read_text())["package"]
+    cargo_toml = tomllib.loads(
+        (root / "Cargo.toml").read_text(encoding="utf-8")
+    )["package"]
     version = cargo_toml["version"]
-    cargo_lock = tomllib.loads((root / "Cargo.lock").read_text())
-    uv_lock = tomllib.loads((root / "uv.lock").read_text())
+    cargo_lock = tomllib.loads(
+        (root / "Cargo.lock").read_text(encoding="utf-8")
+    )
+    uv_lock = tomllib.loads((root / "uv.lock").read_text(encoding="utf-8"))
     components = [
         {
             "type": "library",
@@ -61,7 +65,8 @@ def main() -> int:
     DIST.mkdir(parents=True, exist_ok=True)
     out = DIST / "pain001-fast.cdx.json"
     out.write_text(
-        json.dumps(build_sbom(ROOT), indent=2, sort_keys=True) + "\n"
+        json.dumps(build_sbom(ROOT), indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
     )
     print(f"Wrote CycloneDX SBOM to {out}")
     return 0
