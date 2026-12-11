@@ -77,10 +77,9 @@ def test_every_readme_image_is_an_absolute_url() -> None:
     sources = re.findall(r'(?:src|srcset)="([^"]+)"', README)
     assert sources
     assert all(source.startswith("https://") for source in sources), sources
-    prefix = (
-        "https://raw.githubusercontent.com/sebastienrousseau/"
-        "pain001-fast/main/"
+    assert not [s for s in sources if "raw.githubusercontent.com" in s]
+    assert "https://cloudcdn.pro/pain001/v1/logos/pain001.svg" in sources
+    assert any(
+        s.startswith("https://cloudcdn.pro/pain001-fast/v1/images/demo-")
+        for s in sources
     )
-    tree = [s.removeprefix(prefix) for s in sources if s.startswith(prefix)]
-    assert ".github/demo.gif" in tree
-    assert all((ROOT / path).is_file() for path in tree), tree

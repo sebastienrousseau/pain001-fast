@@ -7,7 +7,7 @@ build-backend = "maturin"
 
 [project]
 name = "pain001-fast"
-version = "0.0.96"
+version = "0.0.97"
 description = "Native Rust IBAN, BIC, character-set and batch validation for the pain001 ISO 20022 ecosystem."
 authors = [{name = "Sebastien Rousseau", email = "sebastienrousseau@users.noreply.github.com"}]
 license = {text = "Apache-2.0 OR MIT"}
@@ -84,7 +84,7 @@ max-complexity = 10
 # in the Rust tests. The skipped paths are generated, third-party or
 # binary.
 ignore-words-list = "fo,caf"
-skip = "./.git,./.venv,./target,./fuzz/target,./fuzz/corpus,./.mypy_cache,./.ruff_cache,./.pytest_cache,./.benchmarks,./requirements,*.so,*.gif,uv.lock,Cargo.lock,.coverage"
+skip = "./.git,./.venv,./target,./fuzz/target,./fuzz/corpus,./.mypy_cache,./.ruff_cache,./.pytest_cache,./.complexipy_cache,./.benchmarks,./requirements,./site,./dist,./build,*.so,*.gif,uv.lock,Cargo.lock,.coverage"
 quiet-level = 3
 
 [tool.mypy]

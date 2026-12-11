@@ -9,6 +9,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.97] - 2026-12-11
+
+### Added
+
+- Tier L3 portfolio compliance declaration (`.compliance.yml`), rendered HTML manual and `rustdoc` API reference (`scripts/build_docs.py --strict`) deployed via GitHub Pages workflow (`.github/workflows/docs.yml`), link checking (`scripts/check_links.py`), architecture decision record (`docs/adr/0001-pyo3-abi3-and-python-fallback.md`), migration guide (`docs/MIGRATION.md`) and packager guide (`docs/packaging.md`).
+- `GNUmakefile` `PREFIX`/`DESTDIR` staged install contract, `pkg/` packaging recipes, CycloneDX 1.5 SBOM generator (`scripts/generate_sbom.py`), reproducible build check (`scripts/check_reproducible.py`), per-function complexity gate (`scripts/check_complexity.py` and `complexity-baseline.json`), Cargo feature powerset check (`make powerset`), `cargo-semver-checks` and Python AST API breakage gate (`scripts/check_api.py` and `api-baseline.json`), dependency baseline ratchet (`scripts/check_dependencies.py`, `dependency-baseline.json` and `docs/DEPENDENCIES.md`), ClusterFuzzLite integration (`.clusterfuzzlite/` and `.github/workflows/cflite-pr.yml`) and digest-pinned `.devcontainer/Dockerfile` CI smoke build.
+
+### Changed
+
+- Release 0.0.97 in lockstep with the pain001 suite. Validation behaviour and every error message are unchanged; no runtime dependency changes.
+- README demo GIF loads from `cloudcdn.pro`, with a minimum-toolchain policy table, `musl` and Repology notes, and a link to the family implementation plan.
+
 ## [0.0.96] - 2026-12-08
 
 ### Changed

@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+Source: python-pain001-fast
+Section: python
+Priority: optional
+Maintainer: Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
+Build-Depends: debhelper-compat (= 13), dh-python, python3-all-dev (>= 3.11), cargo (>= 1.89), rustc (>= 1.89), maturin
+Standards-Version: 4.7.0
+Homepage: https://github.com/sebastienrousseau/pain001-fast
+
+Package: python3-pain001-fast
+Architecture: any
+Depends: ${python3:Depends}, ${shlibs:Depends}, ${misc:Depends}
+Description: Native Rust IBAN, BIC and batch validator for pain001
+ Optional PyO3 abi3 extension accelerating IBAN, BIC, restricted Latin
+ character-set and parallel batch checks for the pain001 ISO 20022 suite.
