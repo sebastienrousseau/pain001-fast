@@ -1,0 +1,28 @@
+{
+  "pain001_fast.find_invalid_characters": [
+    "value"
+  ],
+  "pain001_fast.is_valid_charset": [
+    "value"
+  ],
+  "pain001_fast.sanitize_to_charset": [
+    "value",
+    "replacement="
+  ],
+  "pain001_fast.validate_bic": [
+    "bic"
+  ],
+  "pain001_fast.validate_bic_detailed": [
+    "bic"
+  ],
+  "pain001_fast.validate_iban": [
+    "iban"
+  ],
+  "pain001_fast.validate_iban_detailed": [
+    "iban"
+  ],
+  "pain001_fast.validate_payment_batch": [
+    "records",
+    "message_type="
+  ]
+}

@@ -1,17 +1,18 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 #
 # The quality gate from AGENTS.md, on every pull request into main and
-# every push to main: rustfmt, clippy with warnings denied, the Rust
-# tests on the declared MSRV and on stable, Rust line and function
-# coverage at 100% (cargo-llvm-cov), and the Python tests with the 100%
-# line and branch coverage floor against the built extension.
+# every push to main or feat/**: rustfmt, clippy with warnings denied,
+# feature powerset, complexity, cargo-semver-checks, Rust tests and fuzz
+# corpus replay on MSRV and stable, 100% Rust line and function coverage,
+# Python 100% line and branch coverage, README and install snippet checks,
+# linkcheck, reproducible build verification and devcontainer smoke build.
 name: CI
 
 on:
   pull_request:
     branches: [main]
   push:
-    branches: [main]
+    branches: [main, 'feat/**']
   workflow_dispatch:
 
 permissions:
@@ -26,12 +27,52 @@ jobs:
     name: Dependency audit
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
         with:
           toolchain: stable
       - run: cargo install cargo-audit --locked --version 0.22.2
       - run: cargo audit --deny warnings
+      - name: Dependency baseline, API breakage and reproducible build checks
+        run: |
+          python3 scripts/check_dependencies.py
+          python3 scripts/check_api.py
+          python3 scripts/check_links.py
+          python3 scripts/build_docs.py --strict
+          python3 scripts/check_reproducible.py
+          make -f GNUmakefile DESTDIR=/tmp/stage install
+          test -f /tmp/stage/usr/local/share/doc/pain001-fast/README.md
+
+  complexity-and-semver:
+    name: Complexity and cargo-semver-checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
+        with:
+          toolchain: stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Check per-function complexity ceilings
+        run: |
+          cargo install rust-code-analysis-cli --locked --version 0.0.25
+          python3 scripts/check_complexity.py
+      - name: API breakage check (cargo-semver-checks)
+        run: |
+          cargo install cargo-semver-checks --locked --version 0.51.0
+          prev_tag="$(git describe --tags --abbrev=0 HEAD^ 2>/dev/null || git tag --sort=-creatordate | head -n 1)"
+          cargo semver-checks check-release --baseline-rev "$prev_tag" --only-explicit-features --features fuzzing
+
   rust:
     name: Rust ${{ matrix.toolchain }}
     runs-on: ubuntu-latest
@@ -53,9 +94,14 @@ jobs:
         run: cargo fmt --all -- --check
       - name: clippy
         run: cargo clippy --all-targets --locked -- -D warnings
+      - name: Feature powerset (--no-default-features, fuzzing, --all-features)
+        run: |
+          cargo check --no-default-features --locked
+          cargo check --no-default-features --features fuzzing --locked
+          cargo check --lib --all-features --locked
       - name: rustdoc (warnings denied)
-        run: make doc
-      - name: Rust tests
+        run: RUSTDOCFLAGS="-D warnings" cargo doc --no-deps --no-default-features --locked
+      - name: Rust tests and committed fuzz corpus replay
         run: |
           libdir="$(python3 -c 'import sysconfig; print(sysconfig.get_config_var("LIBDIR"))')"
           RUSTFLAGS="-C link-arg=-Wl,-rpath,$libdir" cargo test --no-default-features --locked
@@ -80,17 +126,32 @@ jobs:
         run: make coverage-rust PYTHON="$(command -v python3)"
 
   python:
-    name: Python ${{ matrix.python }}
-    runs-on: ubuntu-latest
+    name: ${{ matrix.label }}
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        python: ["3.11", "3.12", "3.13", "3.14"]
+        include:
+          - os: ubuntu-latest
+            python-version: "3.11"
+            label: "Python 3.11"
+          - os: ubuntu-latest
+            python-version: "3.12"
+            label: "Python 3.12"
+          - os: ubuntu-latest
+            python-version: "3.13"
+            label: "Python 3.13"
+          - os: ubuntu-latest
+            python-version: "3.14"
+            label: "Python 3.14"
+          - os: macos-latest
+            python-version: "3.12"
+            label: "Python 3.12 (macos-latest)"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: ${{ matrix.python }}
+          python-version: ${{ matrix.python-version }}
       - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
         with:
           toolchain: stable
@@ -106,7 +167,19 @@ jobs:
           .venv/bin/ruff format --check python scripts tests examples
       - name: mypy
         run: .venv/bin/mypy python
-      - name: pytest (100% line and branch coverage)
+      - name: pytest, README validation, Quick Start install snippet and 100% coverage
         run: .venv/bin/pytest tests/
       - name: Release versions agree
-        run: .venv/bin/python scripts/check_release.py
+        run: |
+          .venv/bin/python scripts/check_release.py
+          .venv/bin/python scripts/release_notes.py check
+
+  devcontainer:
+    name: Devcontainer smoke build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build devcontainer image
+        run: docker build -f .devcontainer/Dockerfile .devcontainer

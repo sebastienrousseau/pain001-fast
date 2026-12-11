@@ -77,3 +77,9 @@ against the core; the maintainer will route them.
 
 See [SECURITY.md](SECURITY.md#supported-versions). Requires Python
 3.11 or newer; building from source needs Rust 1.89 or newer.
+
+| Version | Status | Supported? |
+| :--- | :--- | :--- |
+| `0.0.97` (latest) | Current | ✅ Yes |
+| `0.0.96` | Prior | ✅ Yes |
+| `≤ 0.0.95` | Old | ❌ No, upgrade |

@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sebastienrousseau/pain001-fast/main/.github/demo.gif" alt="pain001-fast demo: the identifier example prints the refusal messages for a bad IBAN checksum and a bad BIC country code, then the batch example prints the IBAN and amount faults it finds in four records" width="100%" />
+  <img src="https://cloudcdn.pro/pain001-fast/v1/images/demo-0.0.97.gif" alt="pain001-fast demo: the identifier example prints the refusal messages for a bad IBAN checksum and a bad BIC country code, then the batch example prints the IBAN and amount faults it finds in four records" width="100%" />
 </p>
 
 ---
@@ -62,14 +62,21 @@
 ### As a Python library
 
 ```bash
-pip install "git+https://github.com/sebastienrousseau/pain001-fast.git@v0.0.96"
+pip install "git+https://github.com/sebastienrousseau/pain001-fast.git@v0.0.97"
 ```
 
 This package is distributed through
-[GitHub Releases](https://github.com/sebastienrousseau/pain001-fast/releases/tag/v0.0.96),
+[GitHub Releases](https://github.com/sebastienrousseau/pain001-fast/releases/tag/v0.0.97),
 not PyPI. The command above builds from the signed source tag and needs
 Rust 1.89 or newer; to skip the build, download the wheel for your
 platform from the release and install it with `pip install <wheel>`.
+
+Release artifacts ship CPython `abi3-py311` wheels (`cdylib` shared
+libraries rather than standalone `musl` static CLI binaries; `musllinux`
+and `x86_64-unknown-linux-musl` source builds are supported via maturin).
+`pain001-fast` is not yet tracked in two or more distributions on
+Repology; distro recipes (`pkg/`) and build policies are documented in
+[`docs/packaging.md`](docs/packaging.md).
 
 From a checkout, `uv sync --extra dev --locked` builds the extension
 into a virtual environment with maturin.
@@ -78,11 +85,17 @@ into a virtual environment with maturin.
 
 ## Requirements
 
-- Python 3.11 or newer.
+- Python 3.11 or newer (`abi3-py311`).
 - Rust 1.89 or newer for a source build, as declared by `rust-version`
   in `Cargo.toml`.
 - Release wheels are built for Linux (x86_64, aarch64), macOS (arm64,
   x86_64) and Windows (x86_64). Other platforms need a source build.
+
+| Axis | Minimum toolchain | CI coverage | Toolchain policy |
+| :--- | :--- | :--- | :--- |
+| Rust (MSRV) | 1.89 | 1.89 and stable | Raised only by documented maintainer decision in [`docs/POLICIES.md`](docs/POLICIES.md) |
+| Python | 3.11 | 3.11 to 3.14 (Linux, macOS) | Matches `pain001` core floor via `abi3-py311` |
+| Maturin | 1.16.0 | 1.16.0 (pinned) | Locked in `pyproject.toml` and `uv.lock` |
 
 ---
 
@@ -264,18 +277,19 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 
 ## Documentation
 
-- User manual: [docs/index.md](docs/index.md) (no rendered manual yet)
-- API reference: the Rust doc comments, built with `make doc`; they are
-  also the Python docstrings
+- User manual: [docs/index.md](docs/index.md) (rendered to GitHub Pages by `.github/workflows/docs.yml`)
+- API reference: the Rust doc comments, built with `make doc` and published alongside the manual; they are also the Python docstrings
+- Migration and packaging: [docs/MIGRATION.md](docs/MIGRATION.md), [docs/packaging.md](docs/packaging.md) and [ADRs](docs/adr/0001-pyo3-abi3-and-python-fallback.md)
 - Developer docs: [DEVELOPMENT.md](DEVELOPMENT.md) and
   [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+- Implementation plan: [pain001 implementation plan](https://github.com/sebastienrousseau/pain001/blob/main/docs/IMPLEMENTATION-PLAN.md)
 - Family map: [the pain001 ecosystem](https://github.com/sebastienrousseau/pain001#the-pain001-ecosystem)
 
 ---
 
 ## Stability guarantees
 
-Version 0.0.96, in lockstep with the pain001 suite, which this extension joined at 0.0.82 by maintainer decision. Earlier 0.0.1 and 0.0.2 tags are preserved. Releases advance together by one 0.0.1 step. This native extension remains experimental; no stable public API is promised.
+Version 0.0.97, in lockstep with the pain001 suite, which this extension joined at 0.0.82 by maintainer decision. Earlier 0.0.1 and 0.0.2 tags are preserved. Releases advance together by one 0.0.1 step. This native extension remains experimental; no stable public API is promised.
 
 Output is part of the interface: a change to what a validator accepts,
 or to the text of a message, is a behaviour change for pain001's users

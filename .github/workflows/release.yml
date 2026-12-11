@@ -89,12 +89,14 @@ jobs:
         with:
           path: dist
           merge-multiple: true
-      - name: Check release metadata and checksum every distribution
+      - name: Check release metadata, generate CycloneDX SBOM and checksum every distribution
         run: |
           python scripts/check_release.py
+          python scripts/generate_sbom.py
           python -c "import hashlib,pathlib; root=pathlib.Path('dist'); paths=sorted(p for p in root.iterdir() if p.is_file()); (root/'SHA256SUMS').write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+p.name+'\n' for p in paths))"
           echo "VERSION=$(python -c "import pathlib,tomllib; print(tomllib.loads(pathlib.Path('pyproject.toml').read_text())['project']['version'])")" >> "$GITHUB_ENV"
-      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8
+      - name: Generate SLSA build provenance attestation for signed tag release
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8
         with:
           subject-path: dist/*
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
