@@ -24,7 +24,7 @@ concurrency:
 
 jobs:
   security:
-    name: Dependency audit and baselines
+    name: Dependency audit
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -126,7 +126,7 @@ jobs:
         run: make coverage-rust PYTHON="$(command -v python3)"
 
   python:
-    name: Python ${{ matrix.python-version }} (${{ matrix.os }})
+    name: ${{ matrix.label }}
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -134,14 +134,19 @@ jobs:
         include:
           - os: ubuntu-latest
             python-version: "3.11"
+            label: "Python 3.11"
           - os: ubuntu-latest
             python-version: "3.12"
+            label: "Python 3.12"
           - os: ubuntu-latest
             python-version: "3.13"
+            label: "Python 3.13"
           - os: ubuntu-latest
             python-version: "3.14"
+            label: "Python 3.14"
           - os: macos-latest
             python-version: "3.12"
+            label: "Python 3.12 (macos-latest)"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
