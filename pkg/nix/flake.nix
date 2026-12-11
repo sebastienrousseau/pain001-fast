@@ -16,7 +16,7 @@
         in {
           default = pkgs.python312Packages.buildPythonPackage {
             pname = "pain001-fast";
-            version = "0.0.97";
+            version = "0.0.98";
             pyproject = true;
             src = ./../..;
             cargoDeps = pkgs.rustPlatform.importCargoLock {
