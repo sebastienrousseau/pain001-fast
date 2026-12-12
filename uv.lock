@@ -424,7 +424,7 @@ wheels = [
 
 [[package]]
 name = "pain001-fast"
-version = "0.0.97"
+version = "0.0.98"
 source = { editable = "." }
 
 [package.optional-dependencies]

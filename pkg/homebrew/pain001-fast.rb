@@ -4,8 +4,8 @@
 class Pain001Fast < Formula
   desc "Native Rust IBAN, BIC, character-set and batch validation for pain001"
   homepage "https://github.com/sebastienrousseau/pain001-fast"
-  url "https://github.com/sebastienrousseau/pain001-fast/archive/refs/tags/v0.0.97.tar.gz"
-  version "0.0.97"
+  url "https://github.com/sebastienrousseau/pain001-fast/archive/refs/tags/v0.0.98.tar.gz"
+  version "0.0.98"
   license any_of: ["Apache-2.0", "MIT"]
 
   depends_on "rust" => :build

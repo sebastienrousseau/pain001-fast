@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.98] - 2026-12-11
+
+### Changed
+
+- Release 0.0.98 in lockstep with the pain001 suite. Validation behaviour and every error message are unchanged; no runtime dependency changes.
+- Upgrade `README.md` to project-specific `cloudcdn.pro/pain001-fast` logo and `demo-0.0.98.gif` assets, live manual badge and documentation table (`https://sebastienrousseau.com/pain001-fast/`), dual-toolchain badge (`Python 3.11+ | Rust 1.89+`), full 14-repository ecosystem matrix and author copyright link.
+
 ## [0.0.97] - 2026-12-11
 
 ### Added

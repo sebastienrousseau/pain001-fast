@@ -80,6 +80,6 @@ See [SECURITY.md](SECURITY.md#supported-versions). Requires Python
 
 | Version | Status | Supported? |
 | :--- | :--- | :--- |
-| `0.0.97` (latest) | Current | ✅ Yes |
-| `0.0.96` | Prior | ✅ Yes |
-| `≤ 0.0.95` | Old | ❌ No, upgrade |
+| `0.0.98` (latest) | Current | ✅ Yes |
+| `0.0.97` | Prior | ✅ Yes |
+| `≤ 0.0.96` | Old | ❌ No, upgrade |

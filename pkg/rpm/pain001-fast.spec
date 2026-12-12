@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 Name:           python-pain001-fast
-Version:        0.0.97
+Version:        0.0.98
 Release:        1%{?dist}
 Summary:        Native Rust IBAN, BIC and batch validation for pain001
 License:        Apache-2.0 OR MIT

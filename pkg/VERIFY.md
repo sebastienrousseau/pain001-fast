@@ -8,7 +8,7 @@ distribution, `SHA256SUMS`, a CycloneDX 1.5 SBOM and SLSA build provenance.
 ## 1. Verify SLSA build provenance
 
 ```sh
-gh attestation verify pain001_fast-0.0.97-*.whl \
+gh attestation verify pain001_fast-0.0.98-*.whl \
   --repo sebastienrousseau/pain001-fast
 ```
 
@@ -23,5 +23,5 @@ sha256sum --check SHA256SUMS
 Import [`KEYS.asc`](../KEYS.asc) and verify the annotated release tag:
 
 ```sh
-git tag -v v0.0.97
+git tag -v v0.0.98
 ```

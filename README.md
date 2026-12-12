@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
 
 <p align="center">
-  <img src="https://cloudcdn.pro/pain001/v1/logos/pain001.svg" alt="pain001-fast logo" width="128" />
+  <img src="https://cloudcdn.pro/pain001-fast/v1/logos/pain001-fast.svg" alt="pain001-fast logo" width="128" />
 </p>
 
 <h1 align="center">pain001-fast</h1>
@@ -13,14 +13,14 @@
 <p align="center">
   <a href="https://github.com/sebastienrousseau/pain001-fast/actions"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/pain001-fast/ci.yml?style=for-the-badge&logo=github" alt="Build" height="28" /></a>
   <a href="https://github.com/sebastienrousseau/pain001-fast/releases"><img src="https://img.shields.io/github/v/release/sebastienrousseau/pain001-fast?style=for-the-badge&color=fc8d62&logo=python" alt="Registry" height="28" /></a>
-  <a href="docs/index.md"><img src="https://img.shields.io/badge/docs-source-blue?style=for-the-badge&labelColor=555555&logo=readthedocs" alt="Docs" height="28" /></a>
+  <a href="https://sebastienrousseau.com/pain001-fast/"><img src="https://img.shields.io/badge/docs-manual-blue?style=for-the-badge&labelColor=555555&logo=readthedocs" alt="Docs" height="28" /></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/sebastienrousseau/pain001-fast"><img src="https://img.shields.io/ossf-scorecard/github.com/sebastienrousseau/pain001-fast?style=for-the-badge&label=OpenSSF%20Scorecard&logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-blue.svg?style=for-the-badge" alt="License: Apache-2.0 OR MIT" height="28" /></a>
-  <a href="https://github.com/sebastienrousseau/pain001-fast/blob/main/docs/POLICIES.md"><img src="https://img.shields.io/badge/Python-3.11%2B-93450a.svg?style=for-the-badge&logo=python" alt="Python 3.11 or newer" height="28" /></a>
+  <a href="https://github.com/sebastienrousseau/pain001-fast/blob/main/docs/POLICIES.md"><img src="https://img.shields.io/badge/Python%203.11%2B-Rust%201.89%2B-93450a.svg?style=for-the-badge&logo=python" alt="Python 3.11+ | Rust 1.89+" height="28" /></a>
 </p>
 
 <p align="center">
-  <img src="https://cloudcdn.pro/pain001-fast/v1/images/demo-0.0.97.gif" alt="pain001-fast demo: the identifier example prints the refusal messages for a bad IBAN checksum and a bad BIC country code, then the batch example prints the IBAN and amount faults it finds in four records" width="100%" />
+  <img src="https://cloudcdn.pro/pain001-fast/v1/images/demo-0.0.98.gif" alt="pain001-fast demo: the identifier example prints the refusal messages for a bad IBAN checksum and a bad BIC country code, then the batch example prints the IBAN and amount faults it finds in four records" width="100%" />
 </p>
 
 ---
@@ -35,7 +35,7 @@
 
 **The pain001-fast ecosystem**
 
-- [The pain001-fast ecosystem](#the-pain001-fast-ecosystem): the core library that uses it, and the suite map
+- [The pain001-fast ecosystem](#the-pain001-fast-ecosystem): the fourteen pain001 suite repositories and what each is for
 
 **Library reference**
 
@@ -62,11 +62,11 @@
 ### As a Python library
 
 ```bash
-pip install "git+https://github.com/sebastienrousseau/pain001-fast.git@v0.0.97"
+pip install "git+https://github.com/sebastienrousseau/pain001-fast.git@v0.0.98"
 ```
 
 This package is distributed through
-[GitHub Releases](https://github.com/sebastienrousseau/pain001-fast/releases/tag/v0.0.97),
+[GitHub Releases](https://github.com/sebastienrousseau/pain001-fast/releases/tag/v0.0.98),
 not PyPI. The command above builds from the signed source tag and needs
 Rust 1.89 or newer; to skip the build, download the wheel for your
 platform from the release and install it with `pip install <wheel>`.
@@ -130,15 +130,27 @@ validator is only reached by calling it, as above.
 
 ## The pain001-fast ecosystem
 
-`pain001-fast` is an optional accelerator for `pain001`: installing it
+Every repository in the pain001 family shares one lockstep suite version.
+`pain001-fast` is an optional native accelerator for `pain001`: installing it
 moves pain001's IBAN, BIC and character-set checks into Rust, and
 removing it puts pain001 back on its own Python validators.
 
 | Component | Purpose | Use case |
 | :--- | :--- | :--- |
-| [pain001](https://github.com/sebastienrousseau/pain001) | ISO 20022 payment file generator and validator | The library, CLI and REST API that use this extension |
-| [pain001-fast](https://github.com/sebastienrousseau/pain001-fast) | Native Rust validation core | IBAN, BIC and character-set checks in pain001; batch validation from Python |
-| [pain001 suite map](https://github.com/sebastienrousseau/pain001#the-pain001-ecosystem) | Every member of the suite | The MCP server, language server, loaders and the rest |
+| [pain001](https://github.com/sebastienrousseau/pain001) | Generation, validation, CLI and REST | Payment-file pipelines |
+| [pain001-mcp](https://github.com/sebastienrousseau/pain001-mcp) | Model Context Protocol server | Agent tools for payment data |
+| [pain001-lsp](https://github.com/sebastienrousseau/pain001-lsp) | Language Server Protocol server | Editor diagnostics for payment data |
+| [pain001-loader-mt101](https://github.com/sebastienrousseau/pain001-loader-mt101) | SWIFT MT101 loader plugin | Convert supported MT101 inputs |
+| [pain001-loader-xlsx](https://github.com/sebastienrousseau/pain001-loader-xlsx) | Excel loader plugin | Read .xlsx and .xlsm payment inputs |
+| [pain001-mockbank](https://github.com/sebastienrousseau/pain001-mockbank) | Synthetic SFTP bank-response test service | Generate pain.002 replies in integration tests |
+| [pain001-plugin-template](https://github.com/sebastienrousseau/pain001-plugin-template) | Cookiecutter plugin scaffold | Develop an external loader or validator |
+| **[pain001-fast](https://github.com/sebastienrousseau/pain001-fast)** | **Experimental native validation extension** | **Optional IBAN, BIC and character-set helpers** |
+| [pain001.com](https://github.com/sebastienrousseau/pain001.github.io) | Website and browser demo | Browse documentation and try the library |
+| [pain001-sdk-go](https://github.com/sebastienrousseau/pain001-sdk-go) | Go client for the REST API, tested with the conformance kit | Call the REST API from Go services |
+| [pain001-sdk-java](https://github.com/sebastienrousseau/pain001-sdk-java) | Java client for the REST API, tested with the conformance kit | Call the REST API from JVM applications |
+| [pain001-sdk-rust](https://github.com/sebastienrousseau/pain001-sdk-rust) | Rust client for the REST API, tested with the conformance kit | Call the REST API from Rust programs |
+| [pain001-sdk-dotnet](https://github.com/sebastienrousseau/pain001-sdk-dotnet) | .NET client for the REST API, tested with the conformance kit | Call the REST API from .NET applications |
+| [pain001-sdk-cpp](https://github.com/sebastienrousseau/pain001-sdk-cpp) | C++ client for the REST API, tested with the conformance kit | Call the REST API from C++ programs |
 
 ---
 
@@ -277,19 +289,22 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 
 ## Documentation
 
-- User manual: [docs/index.md](docs/index.md) (rendered to GitHub Pages by `.github/workflows/docs.yml`)
-- API reference: the Rust doc comments, built with `make doc` and published alongside the manual; they are also the Python docstrings
-- Migration and packaging: [docs/MIGRATION.md](docs/MIGRATION.md), [docs/packaging.md](docs/packaging.md) and [ADRs](docs/adr/0001-pyo3-abi3-and-python-fallback.md)
-- Developer docs: [DEVELOPMENT.md](DEVELOPMENT.md) and
-  [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
-- Implementation plan: [pain001 implementation plan](https://github.com/sebastienrousseau/pain001/blob/main/docs/IMPLEMENTATION-PLAN.md)
-- Family map: [the pain001 ecosystem](https://github.com/sebastienrousseau/pain001#the-pain001-ecosystem)
+| Document | Scope |
+| :--- | :--- |
+| [Live manual](https://sebastienrousseau.com/pain001-fast/) | Rendered HTML manual and `rustdoc` API reference |
+| [User manual source](docs/index.md) | Overview of the Rust validation core and Python bindings |
+| [Architecture](docs/ARCHITECTURE.md) | Rust core, PyO3 `abi3-py311` bindings and pure-Python fallback |
+| [Migration guide](docs/MIGRATION.md) | Adopting automatic single-field acceleration and batch validation |
+| [Packaging guide](docs/packaging.md) | CPython `abi3` wheels, `maturin` builds and distro recipes |
+| [ADR-0001](docs/adr/0001-pyo3-abi3-and-python-fallback.md) | PyO3 `abi3` and pure-Python fallback decision record |
+| [Developer guide](DEVELOPMENT.md) | Toolchain setup and local reproduction of every CI gate |
+| [Implementation plan](https://github.com/sebastienrousseau/pain001/blob/main/docs/IMPLEMENTATION-PLAN.md) | Family-wide roadmap and scorecards |
 
 ---
 
 ## Stability guarantees
 
-Version 0.0.97, in lockstep with the pain001 suite, which this extension joined at 0.0.82 by maintainer decision. Earlier 0.0.1 and 0.0.2 tags are preserved. Releases advance together by one 0.0.1 step. This native extension remains experimental; no stable public API is promised.
+Version 0.0.98, in lockstep with the pain001 suite, which this extension joined at 0.0.82 by maintainer decision. Earlier 0.0.1 and 0.0.2 tags are preserved. Releases advance together by one 0.0.1 step. This native extension remains experimental; no stable public API is promised.
 
 Output is part of the interface: a change to what a validator accepts,
 or to the text of a message, is a behaviour change for pain001's users
@@ -301,4 +316,6 @@ minimum Rust and Python versions are stated in
 
 ## License
 
-Dual-licensed under [Apache-2.0](LICENSE-APACHE) OR [MIT](LICENSE-MIT), at your option. See [LICENSE-APACHE](LICENSE-APACHE) and [LICENSE-MIT](LICENSE-MIT).
+Dual-licensed under [Apache-2.0](LICENSE-APACHE) OR [MIT](LICENSE-MIT), at your option. See [LICENSE](LICENSE), [LICENSE-APACHE](LICENSE-APACHE) and [LICENSE-MIT](LICENSE-MIT). Dependencies retain their own licences.
+
+Copyright &copy; 2026 <a href="https://sebastienrousseau.com/" rel="author">Sebastien Rousseau</a>.

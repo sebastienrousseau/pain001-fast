@@ -10,7 +10,7 @@ payment pipelines adopt `pain001-fast`.
 No code changes are required for single-field validation:
 
 1. Install the matching suite version of `pain001-fast` from GitHub Releases
-   (wheel or signed git tag `v0.0.97`).
+   (wheel or signed git tag `v0.0.98`).
 2. `pain001`'s `validate_iban_safe`, `validate_bic_safe` and `is_valid_charset`
    detect `pain001_fast` at import time and delegate automatically.
 3. Uninstalling `pain001-fast` restores `pain001`'s pure-Python validators with
